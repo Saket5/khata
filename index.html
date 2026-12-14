@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Daily Khata</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mut:#5b5b57;--pl:#e4e4e0;--y:#ffe600;--in:#0b7a3b;--out:#c2261b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Noto Sans Devanagari","Noto Sans",Roboto,sans-serif;overflow-x:clip}
+h2{font-weight:600;margin:0}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}
+button,input,select{font:inherit;font-size:17px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+header{padding:16px 0 12px;border-bottom:2px solid var(--ink)}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#shop{font-size:26px;font-weight:700;border:0;background:transparent;padding:4px 0;flex:1}
+#lang{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--y);font-weight:700}
+.dn{display:flex;gap:6px;margin-top:10px}
+.dn button{min-width:48px;height:48px;border:2px solid var(--ink);background:#fff;font-size:22px}
+.dn input{flex:1;height:48px;padding:0 8px;border:2px solid var(--ink);background:#fff}
+.dn .t{font-size:16px;padding:0 12px}
+#st{font-size:14px;color:var(--mut);margin-top:6px}
+
+.sum{background:var(--pl);padding:18px 0}
+.lb{font-size:14px;color:var(--mut)}
+#cl{font-size:clamp(44px,13vw,80px);font-weight:800;line-height:1.05}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.row div{border-top:2px solid var(--ink);padding-top:6px}
+.row b{display:block;font-size:20px}
+#md{font-size:14px;color:var(--mut);margin-top:8px}
+
+.add{padding:18px 0;border-bottom:1px solid var(--pl)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.full{grid-column:1/-1}
+.tg{display:flex}
+.tg button{flex:1;min-height:56px;border:2px solid var(--ink);background:#fff;font-weight:700;font-size:19px}
+.tg button+button{border-left:0}
+.tg [aria-pressed=true][data-v=in]{background:var(--in);color:#fff;border-color:var(--in)}
+.tg [aria-pressed=true][data-v=out]{background:var(--out);color:#fff;border-color:var(--out)}
+form input,form select{height:56px;padding:0 12px;border:2px solid var(--ink);background:#fff;border-radius:0;width:100%}
+#am{font-size:22px;font-weight:700}
+.bt{display:flex;gap:10px}
+.go{flex:1;min-height:56px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:19px}
+.cx{min-height:56px;padding:0 16px;border:2px solid var(--ink);background:#fff}
+
+.ls{padding:18px 0 40px}
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0 14px}
+.act button{min-height:52px;border:2px solid var(--ink);background:#fff;font-weight:600}
+.act .pr{background:var(--y);border-color:var(--ink)}
+#q{width:100%;height:48px;padding:0 12px;border:2px solid var(--ink);background:#fff}
+#qs{margin:8px 0 0;font-size:15px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--pl)}
+.it .p{font-weight:600}
+.it .s{font-size:14px;color:var(--mut)}
+.it .a{font-size:20px;font-weight:800;text-align:right}
+.i{color:var(--in)}.o{color:var(--out)}
+.ed{grid-column:1/-1;display:flex;gap:16px}
+.ed button{min-height:40px;border:0;background:transparent;color:var(--mut);text-decoration:underline;padding:0}
+.empty{color:var(--mut);padding:20px 0}
+.set{margin-top:28px;padding-top:16px;border-top:2px solid var(--ink);font-size:15px}
+.set label{display:block;margin-bottom:10px}
+.set input[type=text]{height:48px;width:160px;padding:0 10px;border:2px solid var(--ink);margin-top:4px;display:block}
+.set .bk{display:flex;flex-wrap:wrap;gap:8px}
+.set .bk button,.set .bk label{min-height:48px;padding:0 14px;border:2px solid var(--ink);background:#fff;display:inline-flex;align-items:center;margin:0;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100% - 32px);z-index:5}
+.toast button{background:transparent;border:0;color:var(--y);font-weight:700;min-height:36px}
+
+#rep{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{font-size:12pt}
+  .app,.toast{display:none!important}
+  #rep{display:block}
+  #rep h1{font-size:20pt;margin:0}
+  #rep table{width:100%;border-collapse:collapse;margin-top:10pt}
+  #rep th,#rep td{border-bottom:1px solid #999;padding:5pt 4pt;text-align:left;vertical-align:top}
+  #rep .r{text-align:right}
+  #rep .tot td{font-weight:700;border-top:2px solid #000}
+  #rep .k{width:60%;margin-top:10pt}
+  #rep .k td{border:0;padding:2pt 0}
+  #rep .sig{margin-top:40pt}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="w">
+  <div class="top"><input id="shop" aria-label="Shop name"><button id="lang"></button></div>
+  <div class="dn">
+    <button id="pv" aria-label="Previous day">‹</button>
+    <input type="date" id="dt">
+    <button id="nx" aria-label="Next day">›</button>
+    <button id="td" class="t" data-i="today"></button>
+  </div>
+  <div id="st"></div>
+</div></header>
+
+<section class="sum"><div class="w">
+  <div class="lb" data-i="closing"></div>
+  <div id="cl" class="num">₹0</div>
+  <div class="row">
+    <div><span class="lb" data-i="opening"></span><b id="op" class="num">₹0</b></div>
+    <div><span class="lb" data-i="cin"></span><b id="ti" class="num i">₹0</b></div>
+    <div><span class="lb" data-i="cout"></span><b id="to" class="num o">₹0</b></div>
+  </div>
+  <div id="md" class="num"></div>
+</div></section>
+
+<section class="add"><div class="w">
+  <form id="f">
+    <div class="tg full" role="group">
+      <button type="button" data-v="in" aria-pressed="true" data-i="bin"></button>
+      <button type="button" data-v="out" aria-pressed="false" data-i="bout"></button>
+    </div>
+    <input id="am" class="full num" inputmode="decimal" data-ip="amount">
+    <input id="pt" data-ip="party" list="pl">
+    <datalist id="pl"></datalist>
+    <select id="mo"></select>
+    <input id="nt" class="full" data-ip="note">
+    <div class="bt full"><button class="go" id="sv" type="submit"></button><button class="cx" id="cc" type="button" hidden data-i="cancel"></button></div>
+  </form>
+</div></section>
+
+<section class="ls"><div class="w">
+  <h2 id="lh"></h2>
+  <div class="act">
+    <button class="pr" id="pr" data-i="print"></button>
+    <button id="wa" data-i="wa"></button>
+  </div>
+  <input id="q" data-ip="search">
+  <p id="qs" hidden></p>
+  <div id="lst"></div>
+  <p class="empty" id="em" data-i="empty"></p>
+
+  <div class="set">
+    <label><span data-i="start"></span><input type="text" id="sb" inputmode="decimal" class="num"></label>
+    <p class="lb" data-i="bkhelp"></p>
+    <div class="bk">
+      <button id="bk" type="button" data-i="backup"></button>
+      <label><span data-i="restore"></span><input type="file" id="rs" accept=".json,application/json" hidden></label>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<div class="toast" id="tt" hidden><span id="tm"></span><button id="ub"></button></div>
+<div id="rep"></div>
+
+<script>
+{
+const T={
+en:{lang:'हिन्दी',shop:'My Shop',today:'Today',closing:'Closing balance',opening:'Opening',cin:'Credit (in)',cout:'Debit (out)',bin:'+ Credit (in)',bout:'− Debit (out)',amount:'Amount ₹',party:'Party / customer',note:'Note (e.g. rice 25 kg)',add:'Add entry',savech:'Save changes',cancel:'Cancel',print:'Print day report',wa:'Send on WhatsApp',search:'Search party or note (all days)',empty:'No entries for this day yet. Add the first one above.',start:'Starting cash balance (before first entry) ₹',bkhelp:'Data is saved only on this phone. Take a backup every week and keep it safe.',backup:'Download backup',restore:'Restore backup',entries:'entries',results:'Search results',found:'{n} entries found on all days · net {v}',bymode:'Today by mode: ',deleted:'Entry deleted',undo:'Undo',badamt:'Enter an amount above 0',saved:'Saved on this phone',nosave:'Could not save on this phone!',rep:'Day report',opbal:'Opening balance',tin:'Total credit (in)',tout:'Total debit (out)',clbal:'Closing balance',time:'Time',note2:'Note',mode:'Mode',cr:'Credit',dr:'Debit',total:'Total',noent:'No entries.',sig:'Signature',bkdone:'Backup downloaded',rsdone:'Backup restored: {n} entries',rsbad:'This is not a valid khata backup',rsask:'Restore will replace all data on this phone with the backup. Tap Restore again within 10 seconds to confirm.',modes:{Cash:'Cash',UPI:'UPI',Bank:'Bank',Udhaar:'Udhaar'},loc:'en-IN'},
+hi:{lang:'English',shop:'मेरी दुकान',today:'आज',closing:'क्लोज़िंग बैलेंस',opening:'ओपनिंग',cin:'जमा (आया)',cout:'नामे (गया)',bin:'+ जमा (आया)',bout:'− नामे (गया)',amount:'रकम ₹',party:'पार्टी / ग्राहक',note:'विवरण (जैसे चावल 25 किलो)',add:'एंट्री जोड़ें',savech:'बदलाव सेव करें',cancel:'रद्द करें',print:'दिन की रिपोर्ट प्रिंट करें',wa:'WhatsApp पर भेजें',search:'पार्टी या विवरण खोजें (सभी दिन)',empty:'इस दिन की कोई एंट्री नहीं। ऊपर पहली एंट्री जोड़ें।',start:'शुरुआती नकद बैलेंस (पहली एंट्री से पहले) ₹',bkhelp:'डेटा सिर्फ़ इसी फ़ोन में सेव होता है। हर हफ़्ते बैकअप लें और संभाल कर रखें।',backup:'बैकअप डाउनलोड करें',restore:'बैकअप वापस लाएँ',entries:'एंट्री',results:'खोज परिणाम',found:'सभी दिनों में {n} एंट्री मिलीं · कुल {v}',bymode:'आज मोड के अनुसार: ',deleted:'एंट्री हटाई गई',undo:'वापस लाएँ',badamt:'0 से ज़्यादा रकम डालें',saved:'इस फ़ोन में सेव है',nosave:'इस फ़ोन में सेव नहीं हो पाया!',rep:'दिन की रिपोर्ट',opbal:'ओपनिंग बैलेंस',tin:'कुल जमा (आया)',tout:'कुल नामे (गया)',clbal:'क्लोज़िंग बैलेंस',time:'समय',note2:'विवरण',mode:'मोड',cr:'जमा',dr:'नामे',total:'कुल',noent:'कोई एंट्री नहीं।',sig:'हस्ताक्षर',bkdone:'बैकअप डाउनलोड हो गया',rsdone:'बैकअप वापस आया: {n} एंट्री',rsbad:'यह सही खाता बैकअप फ़ाइल नहीं है',rsask:'बैकअप लाने से इस फ़ोन का सारा डेटा बदल जाएगा। पक्का करने के लिए 10 सेकंड में फिर से "बैकअप वापस लाएँ" दबाएँ।',modes:{Cash:'नकद',UPI:'UPI',Bank:'बैंक',Udhaar:'उधार'},loc:'hi-IN'}
+};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const inr=n=>(n<0?'−':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const loc=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>loc(new Date());
+const KEY='daily-khata-v1';
+let L='hi',E={},S={name:'',start:0},day=today(),type='in',editing=null,last=null,rsArm=0;
+const t=k=>T[L][k];
+const nice=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(t('loc'),{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const hm=x=>new Date(x).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){E=o.E||{};S=Object.assign(S,o.S||{});L=o.L||L}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({E,S,L}));$('#st').textContent=t('saved')+' · '+Object.keys(E).length+' '+t('entries');return true}catch(e){$('#st').textContent=t('nosave');return false}}
+try{navigator.storage?.persist?.()}catch(e){}
+
+function applyLang(){
+  document.documentElement.lang=L;
+  for(const el of document.querySelectorAll('[data-i]'))el.textContent=t(el.dataset.i);
+  for(const el of document.querySelectorAll('[data-ip]'))el.placeholder=t(el.dataset.ip);
+  $('#lang').textContent=t('lang');
+  $('#ub').textContent=t('undo');
+  $('#sv').textContent=editing?t('savech'):t('add');
+  const m=$('#mo').value||'Cash';
+  $('#mo').innerHTML=Object.keys(T.en.modes).map(k=>`<option value="${k}">${esc(t('modes')[k])}</option>`).join('');$('#mo').value=m;
+  $('#shop').value=S.name||t('shop');
+  draw();
+}
+
+const list=()=>Object.entries(E).map(([id,o])=>({id,...o}));
+function totals(d){
+  let op=Number(S.start)||0,ti=0,to=0;const mode={};
+  for(const e of list()){const v=Number(e.amt)||0,s=e.type==='in'?v:-v;if(e.date<d)op+=s;else if(e.date===d){if(e.type==='in')ti+=v;else to+=v;mode[e.mode]=(mode[e.mode]||0)+s}}
+  return{op,ti,to,cl:op+ti-to,mode};
+}
+const dayRows=d=>list().filter(e=>e.date===d).sort((a,b)=>a.t-b.t);
+const mname=k=>t('modes')[k]||k;
+function item(e,showDate){return `<div class="it" data-id="${esc(e.id)}"><div><div class="p">${esc(e.party)||'—'}</div><div class="s">${showDate?esc(nice(e.date))+' · ':''}${esc(hm(e.t))} · ${esc(mname(e.mode))}${e.note?' · '+esc(e.note):''}</div></div><div class="a num ${e.type==='in'?'i':'o'}">${e.type==='in'?'+':'−'}${esc(inr(Number(e.amt)))}</div><div class="ed"><button data-a="e">${L==='hi'?'बदलें':'Edit'}</button><button data-a="d">${L==='hi'?'हटाएँ':'Delete'}</button></div></div>`}
+
+function draw(){
+  const x=totals(day);
+  $('#op').textContent=inr(x.op);$('#ti').textContent=inr(x.ti);$('#to').textContent=inr(x.to);$('#cl').textContent=inr(x.cl);
+  const md=Object.entries(x.mode);$('#md').textContent=md.length?t('bymode')+md.map(([k,v])=>`${mname(k)} ${inr(v)}`).join(' · '):'';
+  const q=$('#q').value.trim().toLowerCase();let rows;
+  if(q){
+    rows=list().filter(e=>(e.party||'').toLowerCase().includes(q)||(e.note||'').toLowerCase().includes(q)).sort((a,b)=>b.t-a.t);
+    const net=rows.reduce((s,e)=>s+(e.type==='in'?1:-1)*Number(e.amt),0);
+    $('#qs').hidden=false;$('#qs').textContent=t('found').replace('{n}',rows.length).replace('{v}',inr(net));
+    $('#lh').textContent=t('results');$('#lst').innerHTML=rows.map(e=>item(e,true)).join('');
+  }else{
+    rows=dayRows(day);$('#qs').hidden=true;
+    $('#lh').textContent=(day===today()?t('today'):nice(day))+' · '+rows.length+' '+t('entries');
+    $('#lst').innerHTML=rows.map(e=>item(e,false)).join('');
+  }
+  $('#em').hidden=rows.length>0;
+  $('#pl').innerHTML=[...new Set(list().map(e=>e.party).filter(Boolean))].slice(0,300).map(p=>`<option value="${esc(p)}">`).join('');
+}
+
+function setType(v){type=v;for(const b of document.querySelectorAll('.tg button'))b.setAttribute('aria-pressed',b.dataset.v===v)}
+function resetForm(){editing=null;$('#am').value='';$('#pt').value='';$('#nt').value='';$('#sv').textContent=t('add');$('#cc').hidden=true}
+let tt;function toast(m,undo){$('#tm').textContent=m;$('#ub').hidden=!undo;$('#tt').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#tt').hidden=true,6000)}
+function go(d){day=d;$('#dt').value=d;resetForm();draw()}
+function shift(n){const[y,m,d]=day.split('-').map(Number);go(loc(new Date(y,m-1,d+n)))}
+
+document.querySelector('.tg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setType(b.dataset.v)});
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const amt=parseFloat($('#am').value.replace(/[,₹\s]/g,''));
+  if(!(amt>0)){$('#am').focus();toast(t('badamt'));return}
+  const old=editing?E[editing]:null,id=editing||(Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+  E[id]={date:old?old.date:day,t:old?old.t:Date.now(),type,amt,party:$('#pt').value.trim(),note:$('#nt').value.trim(),mode:$('#mo').value};
+  save();resetForm();draw();$('#am').focus();
+});
+$('#cc').addEventListener('click',resetForm);
+$('#lst').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const id=b.closest('.it').dataset.id,o=E[id];if(!o)return;
+  if(b.dataset.a==='d'){last={id,o};delete E[id];save();draw();toast(t('deleted'),true)}
+  else{editing=id;setType(o.type);$('#am').value=o.amt;$('#pt').value=o.party||'';$('#nt').value=o.note||'';$('#mo').value=o.mode;$('#sv').textContent=t('savech');$('#cc').hidden=false;$('.add').scrollIntoView({behavior:'smooth'});$('#am').focus()}
+});
+$('#ub').addEventListener('click',()=>{if(last){E[last.id]=last.o;last=null;save();draw()}$('#tt').hidden=true});
+$('#pv').addEventListener('click',()=>shift(-1));$('#nx').addEventListener('click',()=>shift(1));
+$('#td').addEventListener('click',()=>go(today()));
+$('#dt').addEventListener('change',()=>{if($('#dt').value)go($('#dt').value)});
+$('#q').addEventListener('input',draw);
+$('#lang').addEventListener('click',()=>{L=L==='hi'?'en':'hi';save();applyLang()});
+$('#shop').addEventListener('change',()=>{S.name=$('#shop').value.trim();save()});
+$('#sb').addEventListener('change',()=>{S.start=parseFloat($('#sb').value.replace(/[,₹\s]/g,''))||0;$('#sb').value=S.start;save();draw()});
+
+function summary(){
+  const x=totals(day),r=dayRows(day),md=Object.entries(x.mode);
+  return `*${S.name||t('shop')}* — ${t('rep')} ${nice(day)}\n${t('opbal')}: ${inr(x.op)}\n${t('tin')}: ${inr(x.ti)}\n${t('tout')}: ${inr(x.to)}\n*${t('clbal')}: ${inr(x.cl)}*\n`+(md.length?t('bymode')+md.map(([k,v])=>`${mname(k)} ${inr(v)}`).join(', ')+'\n':'')+`${r.length} ${t('entries')}`;
+}
+$('#wa').addEventListener('click',()=>{location.href='https://wa.me/?text='+encodeURIComponent(summary())});
+
+$('#pr').addEventListener('click',()=>{
+  const x=totals(day),r=dayRows(day),md=Object.entries(x.mode);
+  $('#rep').innerHTML=`<h1>${esc(S.name||t('shop'))}</h1><div>${esc(t('rep'))}: ${esc(nice(day))}</div>
+  <table class="k"><tr><td>${esc(t('opbal'))}</td><td class="r">${esc(inr(x.op))}</td></tr><tr><td>${esc(t('tin'))}</td><td class="r">${esc(inr(x.ti))}</td></tr><tr><td>${esc(t('tout'))}</td><td class="r">${esc(inr(x.to))}</td></tr><tr><td><b>${esc(t('clbal'))}</b></td><td class="r"><b>${esc(inr(x.cl))}</b></td></tr></table>
+  <table><thead><tr><th>${esc(t('time'))}</th><th>${esc(t('party'))}</th><th>${esc(t('note2'))}</th><th>${esc(t('mode'))}</th><th class="r">${esc(t('cr'))}</th><th class="r">${esc(t('dr'))}</th></tr></thead><tbody>
+  ${r.map(e=>`<tr><td>${esc(hm(e.t))}</td><td>${esc(e.party)||'—'}</td><td>${esc(e.note)}</td><td>${esc(mname(e.mode))}</td><td class="r">${e.type==='in'?esc(inr(Number(e.amt))):''}</td><td class="r">${e.type==='out'?esc(inr(Number(e.amt))):''}</td></tr>`).join('')||`<tr><td colspan="6">${esc(t('noent'))}</td></tr>`}
+  <tr class="tot"><td colspan="4">${esc(t('total'))}</td><td class="r">${esc(inr(x.ti))}</td><td class="r">${esc(inr(x.to))}</td></tr></tbody></table>
+  ${md.length?`<p>${esc(t('bymode'))}${md.map(([k,v])=>esc(mname(k)+' '+inr(v))).join(', ')}</p>`:''}
+  <p class="sig">${esc(t('sig'))}: ______________________</p>`;
+  window.print();
+});
+
+$('#bk').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify({app:'daily-khata',v:1,E,S,L},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`khata-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast(t('bkdone'));
+});
+$('#rs').addEventListener('click',e=>{if(Date.now()-rsArm>10000){e.preventDefault();rsArm=Date.now();toast(t('rsask'))}});
+$('#rs').addEventListener('change',async()=>{
+  const f=$('#rs').files[0];$('#rs').value='';rsArm=0;if(!f)return;
+  try{const o=JSON.parse(await f.text());if(o.app!=='daily-khata'||typeof o.E!=='object')throw 0;E=o.E;S=Object.assign({name:'',start:0},o.S||{});save();$('#sb').value=S.start;applyLang();toast(t('rsdone').replace('{n}',Object.keys(E).length))}
+  catch(e){toast(t('rsbad'))}
+});
+
+load();
+$('#dt').value=day;$('#sb').value=S.start;
+applyLang();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(Object.keys(E).length)$('#st').textContent=t('saved')+' · '+Object.keys(E).length+' '+t('entries');
+}
+</script>
+</body>
+</html>
